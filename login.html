@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Login Administrador</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 20px;
+            background: #f0f4f8;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #2980b9;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1c5980;
+        }
+
+        #mensaje {
+            margin-top: 10px;
+            font-weight: bold;
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Login Administrador</h2>
+
+    <form id="formLogin">
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" required />
+
+        <label for="password">Contraseña:</label>
+        <input type="password" id="password" required />
+
+        <button type="submit">Ingresar</button>
+    </form>
+
+    <div id="mensaje"></div>
+
+    <script>
+        async function login(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const contraseña = document.getElementById('contraseña').value;
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, contraseña })
+                });
+
+                if (!res.ok) {
+                    const data = await res.json();
+                    alert(data.error || 'Error en login');
+                    return;
+                }
+
+                const data = await res.json();
+                // Guardar usuario en sessionStorage para "mantener sesión"
+                sessionStorage.setItem('user', JSON.stringify(data.user));
+
+                // Redirigir al dashboard
+                window.location.href = '/dashboard.html';
+            } catch (error) {
+                alert('Error de conexión');
+            }
+        }
+
+        document.getElementById('formLogin').addEventListener('submit', login);
+
+    </script>
+
+</body>
+
+</html>

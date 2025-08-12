@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Subir CSV a cualquier tabla</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <h1>Subir CSV a cualquier tabla</h1>
+
+  <form id="uploadForm">
+    <label>Nombre de la tabla:</label>
+    <input type="text" name="tabla" required>
+    <br><br>
+    <label>Archivo CSV:</label>
+    <input type="file" name="file" accept=".csv" required>
+    <br><br>
+    <button type="submit">Subir y poblar</button>
+  </form>
+
+  <div id="mensaje"></div>
+
+  <script>
+    document.getElementById('uploadForm').addEventListener('submit', async function (event) {
+      event.preventDefault(); // Evita que la página se recargue
+
+      const formData = new FormData(this); // Crea el cuerpo de la petición con los datos del formulario
+
+      try {
+        const res = await fetch('/upload', {
+          method: 'POST',
+          body: formData
+        });
+
+        const texto = await res.text();
+        const mensajeDiv = document.getElementById('mensaje');
+
+        if (res.ok) {
+          mensajeDiv.textContent = texto;
+          mensajeDiv.className = 'success';
+        } else {
+          mensajeDiv.textContent = texto;
+          mensajeDiv.className = 'error';
+        }
+      } catch (error) {
+        const mensajeDiv = document.getElementById('mensaje');
+        mensajeDiv.textContent = 'Error de conexión con el servidor';
+        mensajeDiv.className = 'error';
+      }
+    });
+  </script>
+</body>
+</html>

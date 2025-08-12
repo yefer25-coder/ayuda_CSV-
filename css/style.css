@@ -1,0 +1,96 @@
+/* Estilos generales */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* Título */
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #2c3e50;
+}
+
+/* Formulario */
+form {
+  background: white;
+  padding: 20px 25px;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Etiquetas */
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #34495e;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="file"] {
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 2px solid #d1d8e0;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="file"]:focus {
+  outline: none;
+  border-color: #2980b9;
+}
+
+/* Botón */
+button {
+  background-color: #2980b9;
+  color: white;
+  font-weight: 700;
+  border: none;
+  padding: 12px 0;
+  font-size: 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #1c5980;
+}
+
+/* Mensajes */
+#mensaje {
+  margin-top: 20px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.success {
+  color: #27ae60;
+}
+
+.error {
+  color: #c0392b;
+}
+
+/* Responsive (pantallas pequeñas) */
+@media (max-width: 500px) {
+  body {
+    margin: 20px 10px;
+    padding: 15px;
+  }
+
+  form {
+    padding: 15px 15px;
+  }
+}

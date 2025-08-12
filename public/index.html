@@ -1,0 +1,78 @@
+<!-- <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Subir CSV a cualquier tabla</title>
+</head>
+<body>
+  <h1>Subir CSV a cualquier tabla</h1>
+
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <label>Nombre de la tabla:</label>
+    <input type="text" name="tabla" required>
+    <br><br>
+    <label>Archivo CSV:</label>
+    <input type="file" name="file" accept=".csv" required>
+    <br><br>
+    <button type="submit">Subir y poblar</button>
+  </form>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Gestión de Productos</title>
+    <link rel="stylesheet" href="../css/productos.css" />
+</head>
+
+<body>
+    <h1>Gestión de Productos</h1>
+
+    <table id="productosTabla">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Categoría</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Aquí se cargan los productos -->
+        </tbody>
+    </table>
+
+    <h2>Crear Nuevo Producto</h2>
+    <form id="formCrearProducto">
+        <label>Nombre: <input type="text" id="nuevoNombre" required /></label><br />
+        <label>Descripción: <input type="text" id="nuevoDescripcion" /></label><br />
+        <label>Precio: <input type="number" id="nuevoPrecio" step="0.01" required /></label><br />
+        <label>Stock: <input type="number" id="nuevoStock" required /></label><br />
+        <label>Categoría ID: <input type="number" id="nuevoCategoriaId" /></label><br />
+        <button type="submit">Crear Producto</button>
+    </form>
+
+
+    <h2>Editar Producto</h2>
+    <form id="formEditarProducto">
+        <input type="hidden" id="productoId" />
+        <label>Nombre: <input type="text" id="nombre" required /></label><br />
+        <label>Descripción: <input type="text" id="descripcion" /></label><br />
+        <label>Precio: <input type="number" id="precio" step="0.01" required /></label><br />
+        <label>Stock: <input type="number" id="stock" required /></label><br />
+        <label>Categoría ID: <input type="number" id="categoria_id" /></label><br />
+        <button type="submit">Guardar Cambios</button>
+    </form>
+
+    <div id="mensaje"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
